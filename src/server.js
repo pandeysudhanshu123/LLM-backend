@@ -7,8 +7,7 @@ const PORT = process.env.PORT || 8080;
 
 app.use(express.json());
 app.use(cors());
-const client = new MongoClient("mongodb://127.0.0.1:27017");
-
+const client = new MongoClient(process.env.MONGO_URI);
 async function startServer() {
   try {
     await client.connect();
